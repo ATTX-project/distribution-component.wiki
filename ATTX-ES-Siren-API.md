@@ -13,7 +13,10 @@ Plugin that allows one to index and query nested documents easily and efficientl
 Unfortunately, it is not maintained anymore and we should come up with a replacement.
 
 Installation:
+```
 bin/plugin --install com.sindicetech.siren/siren-elasticsearch/1.4
+```
+
 
 Configuration:
 
@@ -53,11 +56,11 @@ https://github.com/elastic/elasticsearch-analysis-icu
 Extended unicode support for ES. Needed to get the sorting working. Version 2.3.0 works with ES 1.3.4. 
 
 Installation:
+```
 bin/plugin install elasticsearch/elasticsearch-analysis-icu/2.3.0
+```
 
 Configuration:
-
-elasticsearch.yml
 
 ```
 index:
