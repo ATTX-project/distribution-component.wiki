@@ -1,0 +1,86 @@
+This page describes the components and configuration needed to get the ATTX ES plugin up and running. This information should be used as the basis for creating a containerized version of the API component
+
+# ElasticSearch
+
+Siren plugin only supports ES up till version 1.3.4.
+
+## Plugin 
+
+These are the required plugins
+
+### siren-elasticsearch 1.4
+https://github.com/sirensolutions/siren
+
+Plugin that allows one to index and query nested documents easily and efficiently.
+Unfortunately, it is not maintained anymore and we should come up with a replacement.
+
+Installation:
+bin/plugin --install com.sindicetech.siren/siren-elasticsearch/1.4
+
+Configuration:
+
+Add the following to the elasticsearch.yml
+
+```
+# Settings for the SIREn Plugin
+siren:
+  analysis:
+    # Enabled the use of wildcard for node attribute - Only for the concise mode This will increase the index size,
+    # as it will expand terms at indexing time. It is recommended to deactivate it if you do not need attribute
+    # wildcards.
+    concise.attribute_wildcard.enabled: true
+    # Mappings between datatype and analyzers. The analyzers must be referenced by their registered logical name.
+    datatype:
+      http://www.w3.org/2001/XMLSchema#string:
+        index_analyzer: standard
+        search_analyzer: lowerWhitespaceAnalyzer # here we refer to a custom analyzer that is below
+      http://json.org/field:
+        index_analyzer: whitespace
+      http://www.w3.org/2001/XMLSchema#double:
+          index_analyzer: double
+      http://www.w3.org/2001/XMLSchema#long:
+          index_analyzer: long
+      http://www.w3.org/2001/XMLSchema#boolean:
+          index_analyzer: whitespace
+      uri: # for NCPR demo
+          index_analyzer: whitespace
+    qname:
+        xsd : http://www.w3.org/2001/XMLSchema#
+        json: http://json.org/
+```
+
+### analysis-icu
+https://github.com/elastic/elasticsearch-analysis-icu
+
+Extended unicode support for ES. Needed to get the sorting working. Version 2.3.0 works with ES 1.3.4. 
+
+Installation:
+bin/plugin install elasticsearch/elasticsearch-analysis-icu/2.3.0
+
+Configuration:
+
+elasticsearch.yml
+
+```
+index:
+    analysis:
+        analyzer:
+            lowerWhitespaceAnalyzer:
+                type: custom
+                tokenizer: whitespace
+                filter: [lowercase]
+
+            case_insensitive_sort:
+                tokenizer: keyword
+                filter: [ "icu_collation" ]
+
+```
+
+### attx-es-api
+
+Plugin that provides simple query interface and then transforms those queries into ones that can be executed by the siren plugin. 
+
+
+
+
+
