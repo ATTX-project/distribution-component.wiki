@@ -4,11 +4,11 @@ This page describes the components and configuration needed to get the ATTX ES p
 
 Siren plugin only supports ES up till version 1.3.4.
 
-## Plugin 
+# Plugins 
 
 These are the required plugins
 
-### siren-elasticsearch 1.4
+## siren-elasticsearch 1.4
 https://github.com/sirensolutions/siren
 
 Plugin that allows one to index and query nested documents easily and efficiently.
@@ -49,7 +49,7 @@ siren:
         json: http://json.org/
 ```
 
-### analysis-icu
+## analysis-icu
 https://github.com/elastic/elasticsearch-analysis-icu
 
 Extended unicode support for ES. Needed to get the sorting working. Version 2.3.0 works with ES 1.3.4. 
@@ -76,7 +76,7 @@ index:
 
 ```
 
-### attx-es-api
+## attx-es-api
 
 Plugin that provides simple query interface and then transforms those queries into ones that can be executed by the siren plugin. 
 
