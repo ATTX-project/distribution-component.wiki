@@ -2,7 +2,7 @@ This page describes the components and configuration needed to get the ATTX ES p
 
 Siren plugin only supports ES up till version 1.3.4.
 
-### Mapping
+## Mapping
 
 In addition to the plugins listed below, the system requires that indexes are created with the following mapping. 
 
