@@ -117,6 +117,22 @@ index:
 
 Plugin that provides simple query interface and then transforms those queries into ones that can be executed by the siren plugin. 
 
+Installation:
+
+Our plugin can be installed in the same manner as the other ones. https://www.elastic.co/guide/en/elasticsearch/reference/1.4/modules-plugins.html
+
+Releases can installed from github using the following command:
+
+```
+bin/plugin --install <org>/<user/component>/<version>
+```
+
+dev version can use the file based installation method:
+
+```
+bin/plugin --url file:///path/to/plugin --install plugin-name
+```
+
 
 
 
