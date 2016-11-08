@@ -2,6 +2,42 @@ This page describes the components and configuration needed to get the ATTX ES p
 
 Siren plugin only supports ES up till version 1.3.4.
 
+### Mapping
+
+In addition to the plugins listed below, the system requires that indexes are created with the following mapping. 
+
+```
+{"_default_": 
+  {"properties": 
+    {"_siren_source": 
+      {"analyzer": "concise",
+       "postings_format": "Siren10AFor",
+       "store": "no",
+       "type": "string"
+      }
+    },
+    "_siren": {},
+    "dynamic_templates": [
+      {"rawstring": 
+        {"match": "*",
+         "match_mapping_type": "string",
+         "mapping": {
+           "type": "string",
+           "index": "analyzed",
+           "fields": {
+             "{name}_raw": { 
+               "type": "string",
+               "analyzer": "case_insensitive_sort"
+             }
+           }
+         }
+       }
+      }
+    ]
+  }
+}
+```
+
 ## Plugins 
 
 These are the required plugins
