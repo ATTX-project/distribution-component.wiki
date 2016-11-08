@@ -50,7 +50,7 @@ siren:
         json: http://json.org/
 ```
 
-### analysis-icu
+### analysis-icu 1.3.4
 https://github.com/elastic/elasticsearch-analysis-icu
 
 Extended unicode support for ES. Needed to get the sorting working. Version 2.3.0 works with ES 1.3.4. 
