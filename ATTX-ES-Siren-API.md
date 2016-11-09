@@ -133,7 +133,11 @@ dev version can use the file based installation method:
 bin/plugin --url file:///path/to/plugin --install plugin-name
 ```
 
+**How it works**
 
+Simple queries like "test" are translated into simple NodeQuery. 
+
+TODO: continue this! 
 
 
 
